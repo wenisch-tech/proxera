@@ -43,12 +43,6 @@ jobs:
         with:
           path: site/
 
-      - name: Upload site as artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
-        with:
-          name: site-docs
-          path: site
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -61,27 +55,39 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5
 
-      - name: Checkout website repository
+  stasimo:
+    # Same docs on wenisch.tech/solutions/proxera/docs/ (Stasimo - Static Site Mount plugin).
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          repository: wenisch-tech/proxera-website
-          token: ${{ secrets.GITHUBTOKEN }}
-          path: proxera-website
+          python-version: '3.14'
 
-      - name: Download build artifact
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - name: Install MkDocs
+        run: pip install mkdocs-material
+
+      - name: Build for wenisch.tech
+        env:
+          SITE_URL: ${{ secrets.WP_URL }}/solutions/proxera/docs/
+        run: mkdocs build --strict --site-dir site-wenisch
+
+      - name: Deploy to wenisch.tech
+        uses: wenisch-tech/stasimo-deploy-action@v1
         with:
-          name: site-docs
-          path: ./site
-
-      - name: Copy documentation to website repository
-        run: |
-          cp -r ./site/* ./proxera-website/docs/
-
-      - name: Commit and push to website repository
-        run: |
-          cd proxera-website
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "docs: update documentation from proxera repo" && git push)
+          url: ${{ secrets.WP_URL }}
+          user: ${{ secrets.WP_USER }}
+          app-password: ${{ secrets.WP_APP_PASSWORD }}
+          mount: proxera
+          path: site-wenisch
+          prefix: solutions/proxera/docs
+          preset: mkdocs-material
+          trusted: 'true'
+          header-offset: '61'
+          host-theme-key: wenisch-theme

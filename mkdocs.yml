@@ -1,5 +1,5 @@
 site_name: Proxera
-site_url: https://proxera.wenisch.tech
+site_url: !ENV [SITE_URL, 'https://proxera.wenisch.tech']
 site_description: Self-hosted reverse tunnel — expose LAN services to the internet
 site_author: Jean-Fabian Wenisch
 repo_url: https://github.com/wenisch-tech/proxera
