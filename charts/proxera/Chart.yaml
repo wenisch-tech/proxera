@@ -4,7 +4,7 @@ description: Self-hosted reverse tunnel — expose LAN services to the internet 
 type: application
 version: 0.12.20
 appVersion: "0.12.20"
-home: https://proxera.wenisch.tech
+home: https://wenisch.tech/solutions/proxera/
 sources:
   - https://github.com/wenisch-tech/proxera
 maintainers:
@@ -20,6 +20,6 @@ annotations:
   artifacthub.io/logoURL: https://raw.githubusercontent.com/wenisch-tech/proxera/main/docs/img/proxera.png
   artifacthub.io/links: |
     - name: Website
-      url: https://proxera.wenisch.tech
+      url: https://wenisch.tech/solutions/proxera/
     - name: Documentation
-      url: https://proxera.wenisch.tech/docs
+      url: https://wenisch.tech/solutions/proxera/docs/

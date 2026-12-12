@@ -374,7 +374,7 @@ docker run --rm -p 8080:8080 proxera:native
 
 ## Documentation
 
-Full documentation is available at [proxera.wenisch.tech](https://proxera.wenisch.tech) (generated from [docs/](docs/)).
+Full documentation is available at [wenisch.tech/solutions/proxera/docs](https://wenisch.tech/solutions/proxera/docs/) (generated from [docs/](docs/)).
 
 ## License
 
