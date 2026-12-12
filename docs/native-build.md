@@ -18,7 +18,7 @@ This page describes the supported native-image path for Proxera and the native-s
 
 This repository includes a helper script that prepares the Windows toolchain environment:
 
-- [scripts/build-native-windows.ps1](../scripts/build-native-windows.ps1)
+- [scripts/build-native-windows.ps1](https://github.com/wenisch-tech/proxera/blob/main/scripts/build-native-windows.ps1)
 
 ## Build Native Executable
 
@@ -83,7 +83,7 @@ The admin templates were reviewed for native-sensitive SpEL patterns.
 Current server-side templates use property-style access for model data and Thymeleaf helper objects for list/date formatting; no direct Java calls such as `.isBlank()`, `.contains(...)`, `.name()`, or collection projection checks are required in the templates.
 
 Native still needs explicit reflection hints because Thymeleaf resolves template model properties at runtime.
-[NativeRuntimeHintsConfig](../src/main/java/tech/wenisch/proxera/config/NativeRuntimeHintsConfig.java) registers the model types used by the admin/detail panels:
+[NativeRuntimeHintsConfig](https://github.com/wenisch-tech/proxera/blob/main/src/main/java/tech/wenisch/proxera/config/NativeRuntimeHintsConfig.java) registers the model types used by the admin/detail panels:
 
 - JPA/template models: `Agent`, `AgentStatus`, `Route`, `RouteDomain`, `AccessLog`, `ApiKey`, `Settings`, `User`, `IngressSpec`, `RegistrationToken`
 - Tunnel/message payload records used through Jackson: `TunnelFrame`, `RequestPayload`, `ResponsePayload`, `TopologyEvent`, `WsRelayMessage`, `ValidationResult`
@@ -133,8 +133,8 @@ The problem pattern was:
 Proxera currently ships SQL migrations only under `src/main/resources/db/migration`, so this specific runtime bug is not active here today.
 The repository is still hardened against it:
 
-- any future Java-based Flyway migration must be added explicitly in [src/main/java/tech/wenisch/proxera/config/FlywayMigrationConfig.java](../src/main/java/tech/wenisch/proxera/config/FlywayMigrationConfig.java)
-- [src/test/java/tech/wenisch/proxera/config/FlywayMigrationConfigTest.java](../src/test/java/tech/wenisch/proxera/config/FlywayMigrationConfigTest.java) fails if a Java migration is added without registration
+- any future Java-based Flyway migration must be added explicitly in [src/main/java/tech/wenisch/proxera/config/FlywayMigrationConfig.java](https://github.com/wenisch-tech/proxera/blob/main/src/main/java/tech/wenisch/proxera/config/FlywayMigrationConfig.java)
+- [src/test/java/tech/wenisch/proxera/config/FlywayMigrationConfigTest.java](https://github.com/wenisch-tech/proxera/blob/main/src/test/java/tech/wenisch/proxera/config/FlywayMigrationConfigTest.java) fails if a Java migration is added without registration
 - migration changes must be validated against both empty and already-initialized databases
 
 Recommended validation flow after Flyway changes:
@@ -153,6 +153,6 @@ This matters for persisted H2 data directories and for Helm/PostgreSQL deploymen
 
 ## Notes
 
-- Native-safe Thymeleaf matters here. Avoid direct Java method calls from templates, and keep any Thymeleaf helper objects used by templates registered in [src/main/java/tech/wenisch/proxera/config/NativeRuntimeHintsConfig.java](../src/main/java/tech/wenisch/proxera/config/NativeRuntimeHintsConfig.java).
+- Native-safe Thymeleaf matters here. Avoid direct Java method calls from templates, and keep any Thymeleaf helper objects used by templates registered in [src/main/java/tech/wenisch/proxera/config/NativeRuntimeHintsConfig.java](https://github.com/wenisch-tech/proxera/blob/main/src/main/java/tech/wenisch/proxera/config/NativeRuntimeHintsConfig.java).
 - Native build logs can include many reachability warnings from optional dependency metadata. Warnings are not fatal if the executable is produced.
 - For production behavior, use profile/environment settings documented in [configuration](configuration.md).
